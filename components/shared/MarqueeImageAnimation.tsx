@@ -1,9 +1,9 @@
 import { db } from "@/lib/db"
 import { MarqueeTrack } from "./MarqueeTrack"
 
-/* ------------------------------------------------------------------ */
+
 /*  Data fetching — server-side, mirrors FeaturedEquipments pattern     */
-/* ------------------------------------------------------------------ */
+
 
 const equipments = db.collection("equipments")
 
@@ -45,9 +45,9 @@ async function getEquipmentImageUrls(): Promise<string[]> {
   }
 }
 
-/* ================================================================== */
+
 /*  COMPONENT                                                            */
-/* ================================================================== */
+
 
 export default async function MarqueeImageAnimation() {
   const images = await getEquipmentImageUrls()

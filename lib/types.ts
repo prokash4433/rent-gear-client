@@ -76,6 +76,28 @@ export type DashboardMenuItem = {
 /** Sidebar menu items grouped by the user's role. */
 export type MenuItemsByRole = Record<UserRole, DashboardMenuItem[]>
 
+/* ---------- Dashboard notification bell ---------- */
+
+/** Which glyph a notification row uses in the topbar bell dropdown. */
+export type NotificationIcon = "clock" | "check" | "user" | "dollar" | "package"
+
+/** One live notification in the topbar bell, built from real activity. */
+export type DashboardNotification = {
+  /** Stable key for React and the read bookkeeping. */
+  id: string
+  title: string
+  desc: string
+  /** Relative age computed on the server ("15m ago"). */
+  time: string
+  /** Creation time in ms epoch — drives the unread dot in the bell. */
+  createdAt: number
+  icon: NotificationIcon
+  /** Tailwind icon/background classes, e.g. "text-amber-500 bg-amber-500/10". */
+  color: string
+  /** Where the row links when clicked. */
+  href: string
+}
+
 /** Values collected by the Sign In form. */
 export type SignInFormValues = {
   email: string

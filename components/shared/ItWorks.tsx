@@ -48,7 +48,7 @@ const HowItWorksPage = () => {
                                                   {/* Image card (gradient thakbe image load na hole-o) */}
                                                   <div className="relative h-64 rounded-2xl overflow-hidden shadow-xl bg-gradient-to-br from-[#0b0b0b] to-[#4a3506]">
                                                             <img
-                                                                      src="/how-it-works.jpg"
+                                                                      src="https://i.ibb.co/yn566wZc/theregisti-HSXIp58y-Py-I-unsplash.jpg"
                                                                       alt="Rent Gear"
                                                                       className="absolute inset-0 w-full h-full object-cover"
                                                             />

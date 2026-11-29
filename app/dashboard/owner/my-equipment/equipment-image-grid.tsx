@@ -121,7 +121,7 @@ export default function EquipmentImageGrid({
                 return (
                   <div
                     key={item.id}
-                    className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all duration-300 ease-out hover:z-10 hover:scale-[1.03] hover:border-brand hover:shadow-xl"
+                    className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 ease-out hover:z-10 hover:scale-[1.03] hover:border-brand"
                   >
                     {/* ---------- Image + badges ---------- */}
                     <div className="relative aspect-[4/3] overflow-hidden bg-muted">

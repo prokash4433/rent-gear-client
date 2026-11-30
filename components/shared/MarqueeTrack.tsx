@@ -48,10 +48,7 @@ function ImageTile({
         whileHover={{ y: -6 }}
         transition={{ type: "spring", stiffness: 380, damping: 22 }}
         className="group relative h-48 w-72 cursor-pointer select-none rounded-3xl p-px sm:h-56 sm:w-80"
-        style={{
-          background:
-            "linear-gradient(145deg, rgba(255,255,255,0.28), rgba(255,255,255,0.04) 40%, rgba(251,191,36,0.35))",
-        }}
+        style={{ background: "var(--marquee-tile-border)" }}
       >
         {/* glow that appears on hover */}
         <div
@@ -59,7 +56,7 @@ function ImageTile({
           className="pointer-events-none absolute inset-4 -z-10 rounded-3xl bg-amber-500/0 blur-2xl transition-all duration-500 group-hover:bg-amber-500/30"
         />
 
-        <div className="relative h-full w-full overflow-hidden rounded-[23px] bg-neutral-900 shadow-xl shadow-black/50">
+        <div className="relative h-full w-full overflow-hidden rounded-[23px] bg-neutral-900 shadow-xl shadow-black/10 dark:shadow-black/50">
           {/* skeleton until image loads */}
           {!loaded && (
             <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-neutral-800 via-neutral-700 to-neutral-800" />
@@ -196,8 +193,7 @@ export function MarqueeTrack({ images }: MarqueeTrackProps) {
       ref={ref}
       className="relative isolate overflow-hidden py-16 sm:py-20"
       style={{
-        background:
-          "linear-gradient(180deg, #0b0b0a 0%, #12100a 35%, #1e1606 70%, #2e1f05 100%)",
+        background: "var(--showcase-gradient)",
       }}
     >
       {/* scoped marquee keyframes */}
@@ -238,7 +234,7 @@ export function MarqueeTrack({ images }: MarqueeTrackProps) {
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
+            "linear-gradient(to right, var(--showcase-grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--showcase-grid-line) 1px, transparent 1px)",
           backgroundSize: "56px 56px",
           maskImage:
             "radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 100%)",

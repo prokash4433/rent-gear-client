@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
@@ -53,9 +54,20 @@ function ThemeToggle() {
   )
 }
 
-function MobileMenu({ navLinks }: { navLinks: NavLink[] }) {
+function MobileMenu({
+  navLinks,
+  signedIn,
+  onSignOut,
+}: {
+  navLinks: NavLink[]
+  signedIn?: boolean
+  onSignOut?: () => void
+}) {
+  // Controlled so the menu can close itself right before signing out.
+  const [open, setOpen] = useState(false)
+
   return (
-    <Drawer>
+    <Drawer open={open} onOpenChange={setOpen}>
       <DrawerTrigger
         render={
           <Button variant="ghost" size="icon" className={cn("lg:hidden", onBrand)} />
@@ -88,6 +100,19 @@ function MobileMenu({ navLinks }: { navLinks: NavLink[] }) {
         </nav>
 
         <DrawerFooter className="pt-0">
+          {signedIn && (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false)
+                onSignOut?.()
+              }}
+              className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold text-[#e60023] transition-colors hover:bg-[#e60023]/10"
+            >
+              <LogOut className="size-4" strokeWidth={2} />
+              Logout
+            </button>
+          )}
           <DrawerClose
             nativeButton={false}
             render={
@@ -187,7 +212,8 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2 ">
-          <div className="hidden sm:block cursor-pointer">
+          {/* Theme toggle: visible at every breakpoint (mobile included). */}
+          <div className="cursor-pointer">
             <ThemeToggle />
           </div>
 
@@ -253,7 +279,11 @@ export function Navbar() {
             </>
           )}
 
-          <MobileMenu navLinks={navLinks} />
+          <MobileMenu
+            navLinks={navLinks}
+            signedIn={Boolean(session?.user)}
+            onSignOut={handleSignOut}
+          />
         </div>
       </div>
     </header>

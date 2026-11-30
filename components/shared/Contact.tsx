@@ -61,7 +61,7 @@ const contactCards = [
                     value: "support@rentgear.com",
                     hint: "We reply within 24 hours",
                     href: "mailto:support@rentgear.com",
-                    color: "text-amber-300",
+                    color: "text-amber-600 dark:text-amber-300",
                     bg: "bg-amber-400/15",
           },
           {
@@ -70,7 +70,7 @@ const contactCards = [
                     value: "+60 3-1234 5678",
                     hint: "Mon – Fri, 9am – 6pm",
                     href: "tel:+60312345678",
-                    color: "text-emerald-300",
+                    color: "text-emerald-600 dark:text-emerald-300",
                     bg: "bg-emerald-400/15",
           },
           {
@@ -79,7 +79,7 @@ const contactCards = [
                     value: "Kuala Lumpur, Malaysia",
                     hint: "Jalan Sultan Ismail, 50250",
                     href: "#",
-                    color: "text-sky-300",
+                    color: "text-sky-600 dark:text-sky-300",
                     bg: "bg-sky-400/15",
           },
           {
@@ -88,7 +88,7 @@ const contactCards = [
                     value: "9:00 am – 6:00 pm",
                     hint: "Monday to Friday (GMT+8)",
                     href: "#",
-                    color: "text-violet-300",
+                    color: "text-violet-600 dark:text-violet-300",
                     bg: "bg-violet-400/15",
           },
 ]
@@ -124,7 +124,7 @@ const faqs = [
 /* ------------------------------------------------------------------ */
 
 const inputClass =
-          "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-neutral-500 outline-none transition-all duration-300 hover:border-white/20 focus:border-amber-400/60 focus:bg-white/[0.07] focus:ring-4 focus:ring-amber-400/10"
+          "w-full rounded-xl border border-black/10 bg-white/70 px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-500 outline-none transition-all duration-300 hover:border-black/20 focus:border-amber-500/60 focus:bg-white focus:ring-4 focus:ring-amber-400/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:border-white/20 dark:focus:border-amber-400/60 dark:focus:bg-white/[0.07] dark:focus:ring-amber-400/10"
 
 function Field({
           label,
@@ -139,7 +139,7 @@ function Field({
                     <div>
                               <label
                                         htmlFor={htmlFor}
-                                        className="mb-1.5 block text-xs font-medium text-neutral-300"
+                                        className="mb-1.5 block text-xs font-medium text-neutral-700 dark:text-neutral-300"
                               >
                                         {label}
                               </label>
@@ -162,21 +162,21 @@ function FaqItem({
           return (
                     <div
                               className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${open
-                                                  ? "border-amber-400/30 bg-white/[0.07]"
-                                                  : "border-white/10 bg-white/[0.04] hover:border-white/20"
+                                                  ? "border-amber-400/50 dark:border-amber-400/30 bg-white/90 dark:bg-white/[0.07]"
+                                                  : "border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] hover:border-black/20 dark:hover:border-white/20"
                                         }`}
                     >
                               <button
                                         type="button"
                                         onClick={onToggle}
                                         aria-expanded={open}
-                                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber-300"
+                                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber-500 dark:focus-visible:outline-amber-300"
                               >
-                                        <span className="text-sm font-semibold text-white sm:text-[15px]">{q}</span>
+                                        <span className="text-sm font-semibold text-neutral-900 dark:text-white sm:text-[15px]">{q}</span>
                                         <motion.span
                                                   animate={{ rotate: open ? 180 : 0 }}
                                                   transition={{ duration: 0.3, ease: easeOut }}
-                                                  className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-amber-300"
+                                                  className="flex size-7 shrink-0 items-center justify-center rounded-full bg-black/5 dark:bg-white/10 text-amber-600 dark:text-amber-300"
                                         >
                                                   <ChevronDown className="size-4" />
                                         </motion.span>
@@ -190,7 +190,7 @@ function FaqItem({
                                                             exit={{ height: 0, opacity: 0 }}
                                                             transition={{ duration: 0.35, ease: easeOut }}
                                                   >
-                                                            <p className="px-5 pb-5 text-sm leading-relaxed text-neutral-300/80">
+                                                            <p className="px-5 pb-5 text-sm leading-relaxed text-neutral-700/90 dark:text-neutral-300/80">
                                                                       {a}
                                                             </p>
                                                   </motion.div>
@@ -249,7 +249,7 @@ const Contact = () => {
                               className="relative isolate overflow-hidden"
                               style={{
                                         background:
-                                                  "linear-gradient(180deg, #0b0b0a 0%, #12100a 35%, #1e1606 70%, #2e1f05 100%)",
+                                                  "var(--showcase-gradient)",
                               }}
                     >
                               {/* ── ambient background ── */}
@@ -274,7 +274,7 @@ const Contact = () => {
                                         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
                                         style={{
                                                   backgroundImage:
-                                                            "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
+                                                            "linear-gradient(to right, var(--showcase-grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--showcase-grid-line) 1px, transparent 1px)",
                                                   backgroundSize: "56px 56px",
                                                   maskImage:
                                                             "radial-gradient(ellipse 70% 50% at 50% 25%, #000 30%, transparent 100%)",
@@ -291,7 +291,7 @@ const Contact = () => {
                                                             variants={fadeUp}
                                                             initial="hidden"
                                                             animate={state}
-                                                            className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-neutral-300 backdrop-blur-md"
+                                                            className="mx-auto inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 backdrop-blur-md"
                                                   >
                                                             <span className="relative flex size-1.5">
                                                                       <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -300,7 +300,7 @@ const Contact = () => {
                                                             Our team is online
                                                   </motion.div>
 
-                                                  <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">
+                                                  <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-[3.6rem]">
                                                             <span className="block overflow-hidden pb-1">
                                                                       <motion.span
                                                                                 custom={0}
@@ -318,7 +318,7 @@ const Contact = () => {
                                                                                 variants={lineReveal}
                                                                                 initial="hidden"
                                                                                 animate={state}
-                                                                                className="block bg-gradient-to-r from-white via-amber-200 to-amber-400 bg-clip-text text-transparent"
+                                                                                className="block bg-gradient-to-r from-neutral-900 via-amber-600 to-amber-500 dark:from-white dark:via-amber-200 dark:to-amber-400 bg-clip-text text-transparent"
                                                                       >
                                                                                 Let&apos;s get you the right gear
                                                                       </motion.span>
@@ -330,7 +330,7 @@ const Contact = () => {
                                                             variants={fadeUp}
                                                             initial="hidden"
                                                             animate={state}
-                                                            className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-neutral-300/80 sm:text-base"
+                                                            className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-neutral-700/90 dark:text-neutral-300/80 sm:text-base"
                                                   >
                                                             Renting equipment, listing your machines, or need help with an
                                                             order? Send us a message and a real person will get back to you.
@@ -352,11 +352,11 @@ const Contact = () => {
                                                                                           animate={state}
                                                                                           whileHover={reduce ? undefined : { scale: 1.03, y: -4 }}
                                                                                           whileTap={{ scale: 0.98 }}
-                                                                                          className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md transition-colors duration-300 hover:border-amber-400/30 hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                                                                                          className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] p-4 backdrop-blur-md transition-colors duration-300 hover:border-amber-400/50 dark:hover:border-amber-400/30 hover:bg-white/90 dark:hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:focus-visible:outline-amber-300"
                                                                                 >
                                                                                           <span
                                                                                                     aria-hidden
-                                                                                                    className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
+                                                                                                    className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-black/5 dark:via-white/10 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
                                                                                           />
                                                                                           <div
                                                                                                     className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${c.bg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}
@@ -364,15 +364,15 @@ const Contact = () => {
                                                                                                     <c.icon className={`size-5 ${c.color}`} />
                                                                                           </div>
                                                                                           <div className="min-w-0 flex-1">
-                                                                                                    <p className="text-xs text-neutral-400">{c.title}</p>
-                                                                                                    <p className="truncate text-sm font-semibold text-white">
+                                                                                                    <p className="text-xs text-neutral-600 dark:text-neutral-400">{c.title}</p>
+                                                                                                    <p className="truncate text-sm font-semibold text-neutral-900 dark:text-white">
                                                                                                               {c.value}
                                                                                                     </p>
                                                                                                     <p className="truncate text-[11px] text-neutral-500">
                                                                                                               {c.hint}
                                                                                                     </p>
                                                                                           </div>
-                                                                                          <ArrowUpRight className="size-4 shrink-0 text-neutral-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-300" />
+                                                                                          <ArrowUpRight className="size-4 shrink-0 text-neutral-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-600 dark:group-hover:text-amber-300" />
                                                                                 </motion.a>
                                                                       ))}
                                                             </div>
@@ -394,10 +394,10 @@ const Contact = () => {
                                                                                           <MessageCircle className="relative size-5" />
                                                                                 </div>
                                                                                 <div>
-                                                                                          <p className="text-sm font-semibold text-amber-100">
+                                                                                          <p className="text-sm font-semibold text-amber-900 dark:text-amber-100">
                                                                                                     Need an answer right now?
                                                                                           </p>
-                                                                                          <p className="text-xs text-amber-300/80">
+                                                                                          <p className="text-xs text-amber-700 dark:text-amber-300/80">
                                                                                                     Chat with our AI assistant, available 24/7.
                                                                                           </p>
                                                                                 </div>
@@ -419,7 +419,7 @@ const Contact = () => {
                                                             />
 
                                                             {/* rotating light border */}
-                                                            <div className="relative overflow-hidden rounded-3xl p-px shadow-2xl shadow-black/60">
+                                                            <div className="relative overflow-hidden rounded-3xl p-px shadow-2xl shadow-black/10 dark:shadow-black/60">
                                                                       {!reduce && (
                                                                                 <motion.div
                                                                                           aria-hidden
@@ -432,9 +432,9 @@ const Contact = () => {
                                                                                           }}
                                                                                 />
                                                                       )}
-                                                                      <div className="absolute inset-0 rounded-3xl bg-white/10" />
+                                                                      <div className="absolute inset-0 rounded-3xl bg-black/5 dark:bg-white/10" />
 
-                                                                      <div className="relative rounded-[23px] bg-neutral-950/90 p-6 backdrop-blur-xl sm:p-8">
+                                                                      <div className="relative rounded-[23px] bg-white/95 dark:bg-neutral-950/90 p-6 backdrop-blur-xl sm:p-8">
                                                                                 <AnimatePresence mode="wait">
                                                                                           {status === "sent" ? (
                                                                                                     /* ── success state ── */
@@ -455,17 +455,17 @@ const Contact = () => {
                                                                                                                                   damping: 16,
                                                                                                                                   delay: 0.1,
                                                                                                                         }}
-                                                                                                                        className="flex size-20 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300"
+                                                                                                                        className="flex size-20 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-600 dark:text-emerald-300"
                                                                                                               >
                                                                                                                         <CheckCircle2 className="size-10" />
                                                                                                               </motion.div>
-                                                                                                              <h2 className="mt-6 text-2xl font-bold text-white">
+                                                                                                              <h2 className="mt-6 text-2xl font-bold text-neutral-900 dark:text-white">
                                                                                                                         Message sent!
                                                                                                               </h2>
-                                                                                                              <p className="mt-2 max-w-sm text-sm leading-relaxed text-neutral-400">
+                                                                                                              <p className="mt-2 max-w-sm text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                                                                                                                         Thanks{form.name ? `, ${form.name.split(" ")[0]}` : ""}.
                                                                                                                         We&apos;ve received your message and will reply to{" "}
-                                                                                                                        <span className="text-neutral-200">
+                                                                                                                        <span className="text-neutral-800 dark:text-neutral-200">
                                                                                                                                   {form.email || "your email"}
                                                                                                                         </span>{" "}
                                                                                                                         within 24 hours.
@@ -475,7 +475,7 @@ const Contact = () => {
                                                                                                                         onClick={reset}
                                                                                                                         whileHover={{ scale: 1.05 }}
                                                                                                                         whileTap={{ scale: 0.97 }}
-                                                                                                                        className="mt-8 rounded-full border border-white/15 bg-white/5 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:border-amber-400/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                                                                                                                        className="mt-8 rounded-full border border-black/15 dark:border-white/15 bg-black/5 dark:bg-white/5 px-6 py-2.5 text-sm font-semibold text-neutral-900 dark:text-white transition-colors hover:border-amber-400/40 hover:bg-black/10 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:focus-visible:outline-amber-300"
                                                                                                               >
                                                                                                                         Send another message
                                                                                                               </motion.button>
@@ -492,10 +492,10 @@ const Contact = () => {
                                                                                                               className="space-y-5"
                                                                                                     >
                                                                                                               <div>
-                                                                                                                        <h2 className="text-xl font-bold text-white sm:text-2xl">
+                                                                                                                        <h2 className="text-xl font-bold text-neutral-900 dark:text-white sm:text-2xl">
                                                                                                                                   Send us a message
                                                                                                                         </h2>
-                                                                                                                        <p className="mt-1 text-sm text-neutral-400">
+                                                                                                                        <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
                                                                                                                                   Pick a topic and tell us how we can help.
                                                                                                                         </p>
                                                                                                               </div>
@@ -517,9 +517,9 @@ const Contact = () => {
                                                                                                                                                       onClick={() => setTopic(t.id)}
                                                                                                                                                       whileHover={reduce ? undefined : { scale: 1.05 }}
                                                                                                                                                       whileTap={{ scale: 0.96 }}
-                                                                                                                                                      className={`relative flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center text-[11px] font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${active
-                                                                                                                                                                          ? "border-amber-400/60 bg-amber-400/10 text-amber-200"
-                                                                                                                                                                          : "border-white/10 bg-white/[0.03] text-neutral-400 hover:border-white/20 hover:text-neutral-200"
+                                                                                                                                                      className={`relative flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center text-[11px] font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:focus-visible:outline-amber-300 ${active
+                                                                                                                                                                          ? "border-amber-400/60 bg-amber-400/10 text-amber-700 dark:text-amber-200"
+                                                                                                                                                                          : "border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.03] text-neutral-600 dark:text-neutral-400 hover:border-black/20 dark:hover:border-white/20 hover:text-neutral-900 dark:hover:text-neutral-200"
                                                                                                                                                                 }`}
                                                                                                                                             >
                                                                                                                                                       <t.icon className="size-4" />
@@ -590,7 +590,7 @@ const Contact = () => {
                                                                                                                         disabled={status === "sending"}
                                                                                                                         whileHover={reduce || status === "sending" ? undefined : { scale: 1.03 }}
                                                                                                                         whileTap={{ scale: 0.97 }}
-                                                                                                                        className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-amber-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 shadow-lg shadow-amber-500/25 transition-shadow hover:shadow-xl hover:shadow-amber-500/35 disabled:cursor-not-allowed disabled:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                                                                                                                        className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-amber-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 shadow-lg shadow-amber-500/25 transition-shadow hover:shadow-xl hover:shadow-amber-500/35 disabled:cursor-not-allowed disabled:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:focus-visible:outline-amber-300"
                                                                                                               >
                                                                                                                         <span
                                                                                                                                   aria-hidden
@@ -628,7 +628,7 @@ const Contact = () => {
                                                             variants={fadeUp}
                                                             initial="hidden"
                                                             animate={state}
-                                                            className="text-center text-2xl font-bold text-white sm:text-3xl"
+                                                            className="text-center text-2xl font-bold text-neutral-900 dark:text-white sm:text-3xl"
                                                   >
                                                             Quick answers
                                                   </motion.h2>
@@ -637,7 +637,7 @@ const Contact = () => {
                                                             variants={fadeUp}
                                                             initial="hidden"
                                                             animate={state}
-                                                            className="mt-2 text-center text-sm text-neutral-400"
+                                                            className="mt-2 text-center text-sm text-neutral-600 dark:text-neutral-400"
                                                   >
                                                             Something you might be wondering about before you reach out.
                                                   </motion.p>

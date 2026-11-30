@@ -84,11 +84,11 @@ export default async function PopularCategory() {
   const stats = await getCategoryStats()
 
   return (
-    <section className="bg-[#fffaf0] py-14">
+    <section className="bg-[#fffaf0] py-14 dark:bg-neutral-950">
       <div className="mx-auto w-full max-w-7xl px-6">
         {/* ---------- Heading with side dashes (reference design) ---------- */}
         <div className="text-center">
-          <h2 className="flex items-center justify-center gap-3 text-3xl font-bold text-neutral-900 md:text-4xl">
+          <h2 className="flex items-center justify-center gap-3 text-3xl font-bold text-neutral-900 md:text-4xl dark:text-neutral-100">
             <span aria-hidden className="hidden h-0.5 w-10 rounded-full bg-brand sm:block" />
             Popular Categories
             <span aria-hidden className="hidden h-0.5 w-10 rounded-full bg-brand sm:block" />
@@ -125,7 +125,7 @@ export default async function PopularCategory() {
                   )}
                 </div>
 
-                <h3 className="mt-4 text-base font-bold text-neutral-900">{category.label}</h3>
+                <h3 className="mt-4 text-base font-bold text-neutral-900 dark:text-neutral-100">{category.label}</h3>
                 <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">
                   {category.description}
                 </p>

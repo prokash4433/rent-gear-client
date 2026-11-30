@@ -82,14 +82,14 @@ const FeaturedEquipments = async () => {
   const items = await getFeaturedEquipments()
 
   return (
-    <section className="bg-[#fffaf0] py-14">
+    <section className="bg-[#fffaf0] py-14 dark:bg-neutral-950">
       <div className="mx-auto w-full max-w-7xl px-6">
         {/* ---------- Heading ---------- */}
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-neutral-900 md:text-4xl">
+          <h2 className="text-3xl font-bold text-neutral-900 md:text-4xl dark:text-neutral-100">
             Featured <span className="text-yellow-500">Equipment</span>
           </h2>
-          <p className="mt-2 text-gray-600">
+          <p className="mt-2 text-gray-600 dark:text-neutral-400">
             Hand-picked approved listings, ready to rent
           </p>
         </div>
@@ -98,7 +98,7 @@ const FeaturedEquipments = async () => {
         {items.length > 0 ? (
           <FeaturedEquipmentsGrid items={items} />
         ) : (
-          <p className="mt-10 text-center text-gray-500">
+          <p className="mt-10 text-center text-gray-500 dark:text-neutral-400">
             No equipment available right now. Check back soon!
           </p>
         )}

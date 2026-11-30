@@ -104,35 +104,35 @@ const bannerCards = [
     icon: Package,
     value: "10,000+",
     label: "Listed Equipment",
-    iconColor: "text-amber-300",
+    iconColor: "text-amber-600 dark:text-amber-300",
     bgColor: "bg-amber-400/15",
   },
   {
     icon: Users,
     value: "500+",
     label: "Verified Suppliers",
-    iconColor: "text-sky-300",
+    iconColor: "text-sky-600 dark:text-sky-300",
     bgColor: "bg-sky-400/15",
   },
   {
     icon: Shield,
     value: "50+",
     label: "Categories",
-    iconColor: "text-emerald-300",
+    iconColor: "text-emerald-600 dark:text-emerald-300",
     bgColor: "bg-emerald-400/15",
   },
   {
     icon: Bot,
     value: "AI-Powered",
     label: "Smart Matching",
-    iconColor: "text-violet-300",
+    iconColor: "text-violet-600 dark:text-violet-300",
     bgColor: "bg-violet-400/15",
   },
   {
     icon: ShieldCheck,
     value: "100%",
     label: "Secure Payments",
-    iconColor: "text-rose-300",
+    iconColor: "text-rose-600 dark:text-rose-300",
     bgColor: "bg-rose-400/15",
   },
 ]
@@ -198,8 +198,7 @@ const DiscoveryAnimation = () => {
       ref={ref}
       className="relative isolate overflow-hidden"
       style={{
-        background:
-          "linear-gradient(180deg, #0b0b0a 0%, #12100a 35%, #1e1606 70%, #2e1f05 100%)",
+        background: "var(--showcase-gradient)",
       }}
     >
       {/* ── ambient background ── */}
@@ -227,7 +226,7 @@ const DiscoveryAnimation = () => {
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
+            "linear-gradient(to right, var(--showcase-grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--showcase-grid-line) 1px, transparent 1px)",
           backgroundSize: "56px 56px",
           maskImage:
             "radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%)",
@@ -247,12 +246,12 @@ const DiscoveryAnimation = () => {
               initial="hidden"
               animate={state}
               whileHover={reduce ? undefined : { y: -4 }}
-              className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 backdrop-blur-md transition-colors duration-300 hover:border-amber-400/30 hover:bg-white/[0.07]"
+              className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] px-4 py-3.5 backdrop-blur-md transition-colors duration-300 hover:border-amber-400/50 dark:hover:border-amber-400/30 hover:bg-white/90 dark:hover:bg-white/[0.07]"
             >
               {/* light sweep on hover */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
+                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-black/5 dark:via-white/10 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
               />
               <div
                 className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${card.bgColor}`}
@@ -260,8 +259,8 @@ const DiscoveryAnimation = () => {
                 <card.icon className={`size-5 ${card.iconColor}`} />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-bold text-white">{card.value}</p>
-                <p className="truncate text-[11px] text-neutral-400">
+                <p className="text-sm font-bold text-neutral-900 dark:text-white">{card.value}</p>
+                <p className="truncate text-[11px] text-neutral-600 dark:text-neutral-400">
                   {card.label}
                 </p>
               </div>
@@ -273,7 +272,7 @@ const DiscoveryAnimation = () => {
         <div className="mt-14 flex flex-col items-center gap-12 lg:mt-20 lg:flex-row lg:items-center lg:gap-14">
           {/* ====== LEFT — copy ====== */}
           <div className="flex-1 text-center lg:text-left">
-            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-[3.6rem]">
               <span className="block overflow-hidden pb-1">
                 <motion.span
                   custom={0}
@@ -291,7 +290,7 @@ const DiscoveryAnimation = () => {
                   variants={lineReveal}
                   initial="hidden"
                   animate={state}
-                  className="block bg-gradient-to-r from-white via-amber-200 to-amber-400 bg-clip-text text-transparent"
+                  className="block bg-gradient-to-r from-neutral-900 via-amber-600 to-amber-500 dark:from-white dark:via-amber-200 dark:to-amber-400 bg-clip-text text-transparent"
                 >
                   to Sales Ready
                 </motion.span>
@@ -303,7 +302,7 @@ const DiscoveryAnimation = () => {
               variants={fadeUp}
               initial="hidden"
               animate={state}
-              className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-neutral-300/80 sm:text-base lg:mx-0"
+              className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-neutral-700/90 dark:text-neutral-300/80 sm:text-base lg:mx-0"
             >
               Your website should not be a static brochure. Rent Gear helps
               suppliers build structured, searchable, multilingual, AI-ready
@@ -318,7 +317,7 @@ const DiscoveryAnimation = () => {
             >
               <Link
                 href="/browse-equipments"
-                className="group relative mt-8 inline-flex items-center gap-2 overflow-hidden rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-neutral-900 shadow-lg shadow-amber-500/25 transition-all hover:bg-brand-hover hover:shadow-xl hover:shadow-amber-500/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                className="group relative mt-8 inline-flex items-center gap-2 overflow-hidden rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-neutral-900 shadow-lg shadow-amber-500/25 transition-all hover:bg-brand-hover hover:shadow-xl hover:shadow-amber-500/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:focus-visible:outline-amber-300"
               >
                 <span
                   aria-hidden
@@ -351,7 +350,7 @@ const DiscoveryAnimation = () => {
               className="relative"
             >
               {/* rotating light border */}
-              <div className="relative overflow-hidden rounded-2xl p-px shadow-2xl shadow-black/70">
+              <div className="relative overflow-hidden rounded-2xl p-px shadow-2xl shadow-black/15 dark:shadow-black/70">
                 {!reduce && (
                   <motion.div
                     aria-hidden
@@ -364,7 +363,7 @@ const DiscoveryAnimation = () => {
                     }}
                   />
                 )}
-                <div className="absolute inset-0 rounded-2xl bg-white/10" />
+                <div className="absolute inset-0 rounded-2xl bg-black/5 dark:bg-white/10" />
 
                 {/* browser window frame */}
                 <div className="relative overflow-hidden rounded-[15px] bg-neutral-950/95 backdrop-blur-xl">

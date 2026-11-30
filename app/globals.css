@@ -55,6 +55,13 @@
 :root {
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
+    /* Full-width showcase sections (Contact, Discovery, Marquee).
+       Light mode: a clean cream → brand-amber gradient that matches the
+       #fffaf0 sections; dark mode keeps the original near-black gradient. */
+    --showcase-gradient: linear-gradient(180deg, #fffdf7 0%, #fffaf0 40%, #fff4d9 70%, #ffe9c2 100%);
+    --showcase-grid-line: rgba(24, 18, 4, 0.55);
+    /* 1px gradient ring around each marquee photo tile. */
+    --marquee-tile-border: linear-gradient(145deg, rgba(24, 18, 4, 0.2), rgba(24, 18, 4, 0.05) 40%, rgba(251, 191, 36, 0.55));
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
@@ -90,6 +97,9 @@
 .dark {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
+    --showcase-gradient: linear-gradient(180deg, #0b0b0a 0%, #12100a 35%, #1e1606 70%, #2e1f05 100%);
+    --showcase-grid-line: #fff;
+    --marquee-tile-border: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04) 40%, rgba(251, 191, 36, 0.35));
     --card: oklch(0.205 0 0);
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);

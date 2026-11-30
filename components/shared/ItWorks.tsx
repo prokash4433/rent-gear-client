@@ -17,14 +17,14 @@ const steps = [
 
 const HowItWorksPage = () => {
           return (
-                    <section className="bg-[#fffaf0] py-14">
+                    <section className="bg-[#fffaf0] py-14 dark:bg-neutral-950">
                               <div className="max-w-7xl mx-auto px-6">
                                         {/* Heading */}
                                         <div className="text-center">
-                                                  <h2 className="text-3xl md:text-4xl font-bold text-neutral-900">
+                                                  <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-100">
                                                             How It <span className="text-yellow-500">Works</span>
                                                   </h2>
-                                                  <p className="mt-2 text-gray-600">Get started in just a few simple steps</p>
+                                                  <p className="mt-2 text-gray-600 dark:text-neutral-400">Get started in just a few simple steps</p>
                                         </div>
 
                                         {/* Steps + Image */}
@@ -34,13 +34,13 @@ const HowItWorksPage = () => {
                                                             {steps.map((step) => (
                                                                       <div
                                                                                 key={step.title}
-                                                                                className="bg-white border border-yellow-200 rounded-2xl p-5 text-center shadow-sm hover:shadow-lg hover:-translate-y-1 transition"
+                                                                                className="bg-white border border-yellow-200 rounded-2xl p-5 text-center shadow-sm hover:shadow-lg hover:-translate-y-1 transition dark:bg-neutral-900 dark:border-yellow-900/70"
                                                                       >
                                                                                 <div className="w-12 h-12 mx-auto flex items-center justify-center rounded-full bg-gradient-to-br from-yellow-300 to-yellow-500 text-neutral-900 text-lg">
                                                                                           {step.icon}
                                                                                 </div>
-                                                                                <h3 className="mt-4 font-semibold text-neutral-900">{step.title}</h3>
-                                                                                <p className="mt-1 text-xs text-gray-500">{step.text}</p>
+                                                                                <h3 className="mt-4 font-semibold text-neutral-900 dark:text-neutral-100">{step.title}</h3>
+                                                                                <p className="mt-1 text-xs text-gray-500 dark:text-neutral-400">{step.text}</p>
                                                                       </div>
                                                             ))}
                                                   </div>

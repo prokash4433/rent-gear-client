@@ -56,19 +56,19 @@ export default async function MarqueeImageAnimation() {
   if (images.length < 4) return null
 
   return (
-    <section className="overflow-hidden bg-neutral-950 py-16 sm:py-20">
+    <section className="overflow-hidden bg-[#fffaf0] py-16 sm:py-20 dark:bg-neutral-950">
       {/* heading */}
       <div className="mx-auto mb-10 max-w-7xl px-4 text-center sm:px-6">
-        <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-amber-400 uppercase">
+        <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-amber-600 uppercase dark:text-amber-400">
           Our Equipment
         </span>
-        <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-neutral-900 sm:text-4xl dark:text-white">
           Thousands of machines,{" "}
-          <span className="bg-gradient-to-r from-amber-400 to-amber-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-amber-500 to-amber-600 bg-clip-text text-transparent dark:from-amber-400 dark:to-amber-500">
             ready to rent
           </span>
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-neutral-400 sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-base dark:text-neutral-400">
           Browse real listings from verified suppliers — excavators, cranes,
           generators, cameras, and more.
         </p>

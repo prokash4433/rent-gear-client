@@ -15,7 +15,28 @@ export const auth = betterAuth({
           trustedOrigins: [
                     "http://localhost:3000",
                     "http://127.0.0.1:3000",
+                    // Dev only: `next dev` also serves the app on the LAN
+                    // address so a phone can open it (http://192.168.x.x:3000).
+                    // Without this the origin check rejects the sign-in POST
+                    // with "Invalid origin". The IPv4 wildcard only matches
+                    // numeric hosts, and production never lists it.
+                    ...(process.env.NODE_ENV === "production"
+                              ? []
+                              : ["http://192.168.*.*:3000"]),
           ],
+          /**
+           * Cookie security follows `baseURL` (BETTER_AUTH_URL = https), so
+           * better-auth marks the session cookie `Secure` + `__Secure-`
+           * prefixed. Browsers only accept those in a secure context, so on
+           * plain-HTTP dev hosts (a phone opening http://192.168.0.105:3000)
+           * the cookie was silently dropped: sign-in "succeeded" but the
+           * proxy saw no session and bounced straight back to /sign-in.
+           * Dev therefore uses non-Secure cookies (they still work on
+           * https), production keeps the strict default.
+           */
+          advanced: {
+                    useSecureCookies: process.env.NODE_ENV === "production",
+          },
           emailAndPassword: {
                     enabled: true,
                     // The Sign Up form promises 6+ characters, so tell better-auth the same.

@@ -114,12 +114,15 @@ export function SignUpForm() {
     // Send the whole form to better-auth, including the chosen role.
     // A successful sign-up also creates the session (the cookie is set on
     // this response), so the new user is logged in immediately.
+    // No `callbackURL` on the email path — the `router.push` below is the
+    // navigation that should happen (a soft push to the new user's own
+    // dashboard). `callbackURL` is only meaningful for the Google flow,
+    // where better-auth bounces the browser back from the OAuth provider.
     const { data, error } = await authClient.signUp.email({
       name: values.name as string,
       email: values.email,
       password: values.password,
       image: values.photo,
-      callbackURL: "/dashboard",
       role,
     })
 

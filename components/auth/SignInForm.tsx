@@ -65,11 +65,16 @@ export function SignInForm() {
     setIsSubmitting(true)
 
     try {
+      // No `callbackURL` here: better-auth's client hard-redirects the
+      // browser to it (`window.location.href`) as soon as the response
+      // says `redirect: true`, which tears the page away mid-submit and
+      // lands on the home page instead of this user's dashboard. The
+      // navigation below is the one that should happen — a soft push that
+      // keeps the success toast and honours `?next=`.
       const { data, error } = await authClient.signIn.email({
         email: values.email,
         password: values.password,
         rememberMe: true,
-        callbackURL: "/",
       })
       if (error) {
         toast.add({

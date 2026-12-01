@@ -167,7 +167,9 @@ export function DashboardSidebar() {
             <button
               type="button"
               onClick={handleLogout}
-              className="hidden cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors md:inline-flex"
+              // Visible at every breakpoint: on mobile the sidebar opens as a
+              // slide-over sheet, where this must stay reachable.
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors"
             >
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border">
                 <LogOut className="size-4 text-[#e60023]" strokeWidth={2} />

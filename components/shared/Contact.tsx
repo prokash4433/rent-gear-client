@@ -26,9 +26,9 @@ import {
           Users,
 } from "lucide-react"
 
-/* ------------------------------------------------------------------ */
+ 
 /*  Animation helpers                                                    */
-/* ------------------------------------------------------------------ */
+ 
 
 const easeOut = [0.22, 1, 0.36, 1] as [number, number, number, number]
 
@@ -50,9 +50,9 @@ const lineReveal: Variants = {
           }),
 }
 
-/* ------------------------------------------------------------------ */
+ 
 /*  Data                                                                 */
-/* ------------------------------------------------------------------ */
+ 
 
 const contactCards = [
           {
@@ -67,17 +67,17 @@ const contactCards = [
           {
                     icon: Phone,
                     title: "Call us",
-                    value: "+60 3-1234 5678",
-                    hint: "Mon – Fri, 9am – 6pm",
-                    href: "tel:+60312345678",
+                    value: "+08801572910506",
+                    hint: "Sat – Fri, 9am – 6pm",
+                    href: "tel:+8801572910506",
                     color: "text-emerald-600 dark:text-emerald-300",
                     bg: "bg-emerald-400/15",
           },
           {
                     icon: MapPin,
                     title: "Visit us",
-                    value: "Kuala Lumpur, Malaysia",
-                    hint: "Jalan Sultan Ismail, 50250",
+                    value: "Dhaka,Bangladesh",
+                    hint: "Dhanmondi,1200",
                     href: "#",
                     color: "text-sky-600 dark:text-sky-300",
                     bg: "bg-sky-400/15",
@@ -86,7 +86,7 @@ const contactCards = [
                     icon: Clock,
                     title: "Working hours",
                     value: "9:00 am – 6:00 pm",
-                    hint: "Monday to Friday (GMT+8)",
+                    hint: "Saturday to Friday (GMT+8)",
                     href: "#",
                     color: "text-violet-600 dark:text-violet-300",
                     bg: "bg-violet-400/15",

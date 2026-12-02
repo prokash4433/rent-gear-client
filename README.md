@@ -5,8 +5,10 @@ with customers. Owners can list and manage equipment, customers can
 discover and book equipment for a selected rental period, and
 administrators can manage users, listings, and rental activity.
 
-Live Website: https://rent-gear-client.vercel.app/
+Live Website: https://rent-gear-client.vercel.app
+
 Client Repository: https://github.com/prokash4433/rent-gear-client
+
 Server Repository:  https://github.com/prokash4433/rent-gear-server
 
 ## Project Overview

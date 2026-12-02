@@ -29,7 +29,7 @@ import type {
   SearchFieldProps,
 } from "@/lib/types"
 
-const ALL_EQUIPMENT_HREF = "/all-equipment"
+const ALL_EQUIPMENT_HREF = "/all-equipments"
 
 const categories: CategoryOption[] = [
   { value: "agriculture", label: "Agriculture Equipment" },
@@ -149,7 +149,7 @@ function SearchBar({ cta }: SearchBarProps) {
 
         {/* Yellow button: a real link to the all-equipment page. */}
         <Link
-          href='/all-equipments'
+          href={ALL_EQUIPMENT_HREF}
           className={cn(
             buttonVariants(),
             "h-11 w-full gap-2 bg-brand text-neutral-900 duration-300 ease-out hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-lg hover:shadow-amber-400/50 active:scale-95 sm:col-span-2 lg:col-span-1"

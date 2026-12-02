@@ -1,13 +1,13 @@
 ﻿"use client"
 
 import Image from "next/image"
+import { useRouter } from "next/navigation"
 import {
   ArrowRight,
   CalendarDays,
   LayoutGrid,
   MapPin,
   Package,
-  ShoppingCart,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -56,7 +56,7 @@ function BangladeshFlag() {
 function Field({ icon: Icon, label, children }: SearchFieldProps) {
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="flex items-center gap-1.5 text-xs font-medium text-neutral-500">
+      <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-900">
         <Icon className="size-3.5" />
         {label}
       </span>
@@ -66,86 +66,101 @@ function Field({ icon: Icon, label, children }: SearchFieldProps) {
 }
 
 function SearchBar({ cta }: SearchBarProps) {
+  const router = useRouter()
+
   return (
-    // The card always stays white and light, even in dark mode,
-    // because it sits on the yellow brand background.
-    <div className="relative">
-      {/* Breathing white glow. It sits behind the card and only spreads
-          outward, so the equipment image stays clearly visible. */}
+    // Glass card: no shadow, no glow. The background is transparent with a
+    // light blur so the equipment image shows through from behind.
+    <div
+      className="
+        relative animate-in rounded-2xl p-4 text-neutral-900
+        bg-white/15 backdrop-blur-[3px] [color-scheme:light]
+        ring-1 ring-white/50
+        shadow-none
+        transition-all duration-500 ease-out
+        zoom-in-95 fade-in slide-in-from-bottom-6 [animation-duration:700ms]
+        hover:-translate-y-1 hover:bg-white/25 hover:ring-white/80
+        motion-reduce:animate-none sm:p-5
+      "
+    >
       <div
-        aria-hidden="true"
-        className="absolute -inset-3 animate-pulse rounded-3xl bg-white/70 opacity-70 blur-2xl [animation-delay:500ms] [animation-duration:3s] motion-reduce:animate-none"
-      />
+        className="
+          grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end lg:gap-3
+          [&>*]:animate-in [&>*]:fade-in [&>*]:slide-in-from-bottom-3
+          [&>*]:fill-mode-backwards [&>*]:[animation-duration:600ms]
+          [&>*:nth-child(1)]:[animation-delay:150ms]
+          [&>*:nth-child(2)]:[animation-delay:250ms]
+          [&>*:nth-child(3)]:[animation-delay:350ms]
+          [&>*:nth-child(4)]:[animation-delay:450ms]
+          [&>*:nth-child(5)]:[animation-delay:550ms]
+          motion-reduce:[&>*]:animate-none
+        "
+      >
+        <Field icon={LayoutGrid} label="Category">
+          <Select>
+            <SelectTrigger className="h-11 w-full border-white/60 bg-white/75 backdrop-blur-sm transition-all duration-300 hover:bg-white/90 data-placeholder:text-neutral-600 data-[size=default]:h-11 dark:bg-white/75 [&_svg]:text-neutral-600">
+              <SelectValue placeholder="Search ..." />
+            </SelectTrigger>
+            <SelectContent>
+              {categories.map((category) => (
+                <SelectItem key={category.value} value={category.value}>
+                  {category.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
 
-      {/* The card: enters with a medium-speed zoom-fade and lifts softly on
-          hover while its white glow intensifies. */}
-      <div className="relative animate-in rounded-2xl bg-white p-4 text-neutral-900 [color-scheme:light] shadow-[0_18px_45px_-12px_rgba(15,23,42,0.3),0_0_50px_rgba(255,255,255,0.85)] ring-1 ring-black/5 transition-[transform,box-shadow] duration-500 ease-out zoom-in-95 [animation-delay:250ms] fade-in hover:-translate-y-1 hover:shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35),0_0_70px_rgba(255,255,255,1)] motion-reduce:animate-none sm:p-5">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end lg:gap-3">
-          {/* SelectTrigger's built-in height is variant-prefixed, so the same
-            variant is repeated here to override it. */}
-          <Field icon={LayoutGrid} label="Category">
-            <Select>
-              <SelectTrigger className="h-11 w-full border-neutral-200 bg-white placeholder:text-neutral-500 data-placeholder:text-neutral-500 data-[size=default]:h-11 dark:bg-white [&_svg]:text-neutral-500">
-                <SelectValue placeholder="Search ..." />
-              </SelectTrigger>
-              <SelectContent>
-                {categories.map((category) => (
-                  <SelectItem key={category.value} value={category.value}>
-                    {category.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
+        <Field icon={MapPin} label="Location">
+          <Select items={locations} defaultValue="bd">
+            <SelectTrigger className="h-11 w-full border-white/60 bg-white/75 backdrop-blur-sm transition-all duration-300 hover:bg-white/90 data-placeholder:text-neutral-600 data-[size=default]:h-11 dark:bg-white/75 [&_svg]:text-neutral-600">
+              <span className="flex items-center gap-1.5">
+                <BangladeshFlag />
+                <SelectValue placeholder="Select Location" />
+              </span>
+            </SelectTrigger>
+            <SelectContent>
+              {locations.map((location) => (
+                <SelectItem key={location.value} value={location.value}>
+                  <span className="flex items-center gap-1.5">
+                    <BangladeshFlag />
+                    {location.label}
+                  </span>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
 
-          <Field icon={MapPin} label="Location">
-            <Select items={locations} defaultValue="bd">
-              <SelectTrigger className="h-11 w-full border-neutral-200 bg-white placeholder:text-neutral-500 data-placeholder:text-neutral-500 data-[size=default]:h-11 dark:bg-white [&_svg]:text-neutral-500">
-                <span className="flex items-center gap-1.5">
-                  <BangladeshFlag />
-                  <SelectValue placeholder="Select Location" />
-                </span>
-              </SelectTrigger>
-              <SelectContent>
-                {locations.map((location) => (
-                  <SelectItem key={location.value} value={location.value}>
-                    <span className="flex items-center gap-1.5">
-                      <BangladeshFlag />
-                      {location.label}
-                    </span>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
+        <Field icon={CalendarDays} label="Start Date">
+          <Input
+            type="date"
+            className="h-11 border-white/60 bg-white/75 backdrop-blur-sm transition-all duration-300 hover:bg-white/90 focus:bg-white dark:bg-white/75"
+          />
+        </Field>
 
-          <Field icon={CalendarDays} label="Start Date">
-            <Input
-              type="date"
-              className="h-11 border-neutral-200 bg-white placeholder:text-neutral-500 dark:bg-white"
-            />
-          </Field>
+        <Field icon={CalendarDays} label="End Date">
+          <Input
+            type="date"
+            className="h-11 border-white/60 bg-white/75 backdrop-blur-sm transition-all duration-300 hover:bg-white/90 focus:bg-white dark:bg-white/75"
+          />
+        </Field>
 
-          <Field icon={CalendarDays} label="End Date">
-            <Input
-              type="date"
-              className="h-11 border-neutral-200 bg-white placeholder:text-neutral-500 dark:bg-white"
-            />
-          </Field>
-
-          <Button className="h-11 w-full gap-2 bg-brand text-neutral-900 duration-300 ease-out hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-lg hover:shadow-amber-400/50 active:scale-95 sm:col-span-2 lg:col-span-1">
-            {cta}
-            <ArrowRight className="size-4 transition-transform duration-300 ease-out group-hover/button:translate-x-1" />
-          </Button>
-        </div>
+        <Button
+          onClick={() => router.push("/all-equipment")}
+          className="h-11 w-full gap-2 bg-brand text-neutral-900 duration-300 ease-out hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-lg hover:shadow-amber-400/50 active:scale-95 sm:col-span-2 lg:col-span-1"
+        >
+          {cta}
+          <ArrowRight className="size-4 transition-transform duration-300 ease-out group-hover/button:translate-x-1" />
+        </Button>
       </div>
     </div>
   )
 }
 
+// BUY tab removed
 const tabs: BannerTab[] = [
   { value: "rent", label: "Rent", icon: LayoutGrid, cta: "Let's Rent" },
-  { value: "buy", label: "Buy", icon: ShoppingCart, cta: "Let's Buy" },
   {
     value: "parts",
     label: "Parts & Accessories",
@@ -179,12 +194,9 @@ export function Banner() {
             className="h-auto w-full"
           />
 
-          {/* On lg and up the search card floats over the middle of the image,
-              exactly like the reference design. Below lg it flows underneath,
-              so the whole image stays visible on small screens. */}
-          <div className="mt-6 lg:absolute lg:inset-x-0 lg:top-[22%] lg:mt-0">
+          {/* lg+: card floats over the image, pushed down with mt-40. */}
+          <div className="mt-6 lg:absolute lg:inset-x-0 lg:top-[22%] lg:mt-40">
             <Tabs defaultValue="rent" className="gap-0">
-              {/* `group-data-horizontal/tabs:h-10` overrides the built-in h-8 (same variant = same class wins). */}
               <TabsList className="animate-in gap-1 self-start rounded-xl bg-neutral-900 p-1 shadow-lg ring-1 shadow-black/20 ring-white/10 duration-500 ease-out [animation-delay:100ms] fade-in slide-in-from-bottom-4 group-data-horizontal/tabs:h-10 motion-reduce:animate-none">
                 {tabs.map((tab) => (
                   <TabsTrigger

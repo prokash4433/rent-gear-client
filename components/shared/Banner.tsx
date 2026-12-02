@@ -1,7 +1,7 @@
 ﻿"use client"
 
 import Image from "next/image"
-import { useRouter } from "next/navigation"
+import Link from "next/link"
 import {
   ArrowRight,
   CalendarDays,
@@ -10,7 +10,7 @@ import {
   Package,
 } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { cn } from "@/lib/utils"
 import type {
   BannerTab,
   CategoryOption,
@@ -27,6 +28,8 @@ import type {
   SearchBarProps,
   SearchFieldProps,
 } from "@/lib/types"
+
+const ALL_EQUIPMENT_HREF = "/all-equipment"
 
 const categories: CategoryOption[] = [
   { value: "agriculture", label: "Agriculture Equipment" },
@@ -66,11 +69,9 @@ function Field({ icon: Icon, label, children }: SearchFieldProps) {
 }
 
 function SearchBar({ cta }: SearchBarProps) {
-  const router = useRouter()
-
   return (
-    // Glass card: no shadow, no glow. The background is transparent with a
-    // light blur so the equipment image shows through from behind.
+    // Glass card: no shadow, no glow. Transparent with a light blur so the
+    // equipment image shows through from behind.
     <div
       className="
         relative animate-in rounded-2xl p-4 text-neutral-900
@@ -146,13 +147,17 @@ function SearchBar({ cta }: SearchBarProps) {
           />
         </Field>
 
-        <Button
-          onClick={() => router.push("/all-equipment")}
-          className="h-11 w-full gap-2 bg-brand text-neutral-900 duration-300 ease-out hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-lg hover:shadow-amber-400/50 active:scale-95 sm:col-span-2 lg:col-span-1"
+        {/* Yellow button: a real link to the all-equipment page. */}
+        <Link
+          href={ALL_EQUIPMENT_HREF}
+          className={cn(
+            buttonVariants(),
+            "h-11 w-full gap-2 bg-brand text-neutral-900 duration-300 ease-out hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-lg hover:shadow-amber-400/50 active:scale-95 sm:col-span-2 lg:col-span-1"
+          )}
         >
           {cta}
           <ArrowRight className="size-4 transition-transform duration-300 ease-out group-hover/button:translate-x-1" />
-        </Button>
+        </Link>
       </div>
     </div>
   )
@@ -197,12 +202,13 @@ export function Banner() {
           {/* lg+: card floats over the image, pushed down with mt-40. */}
           <div className="mt-6 lg:absolute lg:inset-x-0 lg:top-[22%] lg:mt-40">
             <Tabs defaultValue="rent" className="gap-0">
-              <TabsList className="animate-in gap-1 self-start rounded-xl bg-neutral-900 p-1 shadow-lg ring-1 shadow-black/20 ring-white/10 duration-500 ease-out [animation-delay:100ms] fade-in slide-in-from-bottom-4 group-data-horizontal/tabs:h-10 motion-reduce:animate-none">
+              {/* Tab bar uses the exact same glass style as the card. */}
+              <TabsList className="animate-in gap-1 self-start rounded-xl bg-white/15 p-1 ring-1 ring-white/50 backdrop-blur-[3px] shadow-none duration-500 ease-out [animation-delay:100ms] fade-in slide-in-from-bottom-4 group-data-horizontal/tabs:h-10 motion-reduce:animate-none dark:bg-white/15">
                 {tabs.map((tab) => (
                   <TabsTrigger
                     key={tab.value}
                     value={tab.value}
-                    className="gap-1.5 rounded-lg px-2 text-[11px] font-semibold tracking-wide text-white/70 uppercase transition-all duration-300 ease-out hover:bg-white/10 hover:text-white sm:px-3 sm:text-xs data-active:bg-white data-active:text-neutral-900 data-active:shadow-sm dark:data-active:bg-white dark:data-active:text-neutral-900"
+                    className="gap-1.5 rounded-lg px-2 text-[11px] font-semibold tracking-wide text-neutral-900/80 uppercase transition-all duration-300 ease-out hover:bg-white/30 hover:text-neutral-900 sm:px-3 sm:text-xs data-active:bg-white data-active:text-neutral-900 data-active:shadow-sm dark:text-neutral-900/80 dark:data-active:bg-white dark:data-active:text-neutral-900"
                   >
                     <tab.icon className="size-4" />
                     <span className="sm:hidden">
